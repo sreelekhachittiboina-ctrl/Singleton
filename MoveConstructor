@@ -1,0 +1,32 @@
+#include<iostream>
+using namespace std;
+
+class Test{
+    int *ptr;
+
+public:
+    Test(int val){
+        ptr = new int;
+        *ptr = val;
+    }
+
+    // Move Constructor
+    Test(Test&& obj){
+        ptr = obj.ptr;      // transfer ownership
+        obj.ptr = nullptr;  // avoid double delete
+    }
+
+    void display(){
+        cout << *ptr << endl;
+    }
+};
+
+int main(){
+
+    Test t1(10);
+
+    Test t2 = move(t1);   // move constructor called
+
+    t2.display();
+
+}
